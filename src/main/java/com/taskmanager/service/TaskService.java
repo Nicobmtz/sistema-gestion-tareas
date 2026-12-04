@@ -1,0 +1,57 @@
+package com.taskmanager.service;
+
+import com.taskmanager.repository.TaskRepository;
+import com.taskmanager.exceptions.FechaInvalidaException;
+import com.taskmanager.exceptions.TituloDuplicadoException;
+import com.taskmanager.exceptions.TituloInvalidoException;
+import com.taskmanager.model.*;
+import java.time.LocalDate;
+
+public class TaskService {
+
+    private TaskRepository repositorio;
+    private long siguienteId = 0;
+
+    public TaskService (TaskRepository r){
+        this.repositorio = r;
+
+    }
+
+    public Task crearTarea (String t, LocalDate fecha, Prioridad p) {
+        t= t.toUpperCase();
+        validadTitulo(t);
+        validarTituloUnico(t);
+        validarFecha(fecha);
+        siguienteId ++;
+        Task tarea = new Task(t,fecha,p,siguienteId);
+        Estado estado = Estado.PENDIENTE;
+        tarea.ActualizarEstado(estado);
+        tarea.ActualizarDescripcion("sin descripción");
+        this.repositorio.AgregarTarea(tarea);
+        return  tarea;
+    
+    }
+
+    private void validarFecha(LocalDate fecha) {
+        if (fecha == null || fecha.isBefore(LocalDate.now())){
+        throw new FechaInvalidaException("La fecha limite no puede ser anterior a la fecha actual");
+        }
+    }
+
+    private void validarTituloUnico(String t) {
+        for (int i= 0; i < this.repositorio.Longitud(); i++){
+            if (this.repositorio.DarTarea(i).DarTitulo().equals (t)){
+                throw new TituloDuplicadoException("Ya existe una tarea con el titulo ingresado. Por favor, ingrese un titulo distinto");
+            }
+        }
+    }
+        
+
+    private void validadTitulo(String t) {
+       if (t == null || t.isBlank()){
+        throw new TituloInvalidoException("El titulo no puede estar vacio. Por favor ingrese un título válido");
+       }
+    }
+
+    
+}

@@ -1,0 +1,136 @@
+package com.taskmanager;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.util.Scanner;
+
+import com.taskmanager.exceptions.FechaInvalidaException;
+import com.taskmanager.exceptions.TituloDuplicadoException;
+import com.taskmanager.exceptions.TituloInvalidoException;
+import com.taskmanager.model.*;
+import com.taskmanager.repository.TaskRepository;
+import com.taskmanager.service.TaskService;
+
+
+public class Main {
+
+    private static TaskService servidor; 
+    private static TaskRepository repositorio;
+    
+    public static void main(String[] args) {
+        repositorio = new TaskRepository();
+        servidor = new TaskService(repositorio);
+        Scanner scanner = new Scanner(System.in);
+
+        boolean salir = false;
+
+        while (!salir) {
+            System.out.println("\n===== TASK MANAGER =====");
+            System.out.println("1. Crear tarea");
+            System.out.println("0. Salir");
+            System.out.print("Seleccione una opción: ");
+
+            int option = scanner.nextInt();
+            scanner.nextLine();
+
+            if (option == 1) {
+                String titulo = obtenerTitulo(scanner);
+                LocalDate fechaLimite = obtenerFecha(scanner);
+                Prioridad p = obtenerPrioridad(scanner);
+
+                crearTarea(scanner, titulo, fechaLimite, p);
+
+            } else if (option == 0) {
+                System.out.println("¡Hasta luego!");
+                salir = true;
+
+            } else {
+                System.out.println("Opción inválida. Intente nuevamente.");
+
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static String obtenerTitulo (Scanner scan){
+       System.out.print("Ingrese el título: ");
+            String titulo = scan.nextLine();
+        return titulo;
+    }
+
+    private static LocalDate obtenerFecha(Scanner scan){
+        DateTimeFormatter formato = DateTimeFormatter
+        .ofPattern("d/M/uuuu")
+        .withResolverStyle(ResolverStyle.STRICT);
+        boolean fechaValida = false;
+        LocalDate fecha = null;
+
+        while (!fechaValida) {
+
+            System.out.print("Ingrese la fecha (dd/MM/yyyy): ");
+            String entrada = scan.nextLine();
+
+            try {
+                fecha = LocalDate.parse(entrada, formato);
+                fechaValida = true;
+
+            } catch (DateTimeParseException e) {
+
+                System.out.println("Formato de fecha inválido. Intente nuevamente.");
+
+            }
+        }
+        return fecha;
+    }
+        
+    private static Prioridad obtenerPrioridad (Scanner scan){
+        Prioridad p = null;
+        boolean prioridadValida= false;
+        while (!prioridadValida){
+            try{
+                System.out.print("Ingrese la prioridad (ALTA, MEDIA, BAJA): ");
+                String prioridad = scan.nextLine();
+                p = Prioridad.valueOf(prioridad.trim().toUpperCase());
+                prioridadValida = true;
+            }catch (IllegalArgumentException e) {
+                System.out.println("Prioridad inválida. Ingrese ALTA, MEDIA o BAJA.");
+            }
+        }
+         return p; 
+            
+    }
+
+    public static void crearTarea(Scanner scan, String titulo, LocalDate fechaLimite, Prioridad p){
+        boolean tareaCreada= false;
+        while(!tareaCreada){
+            try {
+                servidor.crearTarea(titulo, fechaLimite, p);
+                 System.out.println("La tarea ha sido creada con exito");
+                tareaCreada = true;
+            } catch (TituloInvalidoException | TituloDuplicadoException e) {
+                System.out.println(e.getMessage());
+                titulo = obtenerTitulo(scan);
+            } catch (FechaInvalidaException e){
+                System.out.println(e.getMessage());
+                fechaLimite= obtenerFecha(scan);
+            } 
+        }
+    }
+
+    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
