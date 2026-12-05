@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 import com.taskmanager.exceptions.FechaInvalidaException;
@@ -32,6 +33,7 @@ public static void main(String[] args) {
         System.out.println("\n===== TASK MANAGER =====");
         System.out.println("1. Crear tarea");
         System.out.println("2. Buscar tarea");
+        System.out.println("3. Mostrar todas las tareas");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
 
@@ -58,6 +60,14 @@ public static void main(String[] args) {
                 } catch (InputMismatchException e) {
                     System.out.println("El ID debe ser un número válido.");
                     scanner.nextLine();
+                }
+                break;
+            
+            case 3:
+                List <Task> tareas = darTodasLasTareas();
+                for (Task t : tareas) {
+                    imprimirTarea(t);
+                    
                 }
                 break;
 
@@ -156,6 +166,10 @@ public static void main(String[] args) {
         System.out.println("Fecha límite: " + tarea.darFechaLimite());
         System.out.println("Estado: " + tarea.darEstado());
         System.out.println("Prioridad: " + tarea.darPrioridad());
+    }
+
+    public static List<Task> darTodasLasTareas(){
+        return servidor.darTodasLasTareas();
     }
 
     }

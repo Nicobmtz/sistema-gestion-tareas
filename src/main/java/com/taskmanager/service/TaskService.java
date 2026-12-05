@@ -6,6 +6,7 @@ import com.taskmanager.exceptions.TituloDuplicadoException;
 import com.taskmanager.exceptions.TituloInvalidoException;
 import com.taskmanager.model.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class TaskService {
 
@@ -54,10 +55,15 @@ public class TaskService {
     }
 
     public Task darTarea (Long id){
-        
         return this.repositorio.DarTareaPorId(id);
 
-        
+    }
+    public ArrayList<Task> darTodasLasTareas(){
+        ArrayList <Task> tareas= new ArrayList<>();
+        for (Task t : this.repositorio.darRepositorio()) {
+            tareas.add(t);       
+        }
+        return tareas;
     }
 
 
