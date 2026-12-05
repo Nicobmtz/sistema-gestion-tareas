@@ -1,6 +1,7 @@
 package com.taskmanager.repository;
 
 import com.taskmanager.model.Task;
+import com.taskmanager.exceptions.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,11 +28,11 @@ public class TaskRepository {
 
     public Task DarTareaPorId(Long id){
         for (Task t : this.repositorio){
-            if (t.DarId().equals(id)){
+            if (t.darId().equals(id)){
                 return t;
             }
         }
-        return null;
+        throw new IdInvalidoException ("No existe una tarea con el ID ingresado");
     }
 
     public Task DarTarea(int i){
@@ -44,7 +45,7 @@ public class TaskRepository {
 
     public void ActualizarTarea (Task t){
         for (int i = 0; i<this.repositorio.size(); i++){
-            if (this.repositorio.get(i).DarId().equals(t.DarId())){
+            if (this.repositorio.get(i).darId().equals(t.darId())){
                 this.repositorio.set(i,t);
                 break;
             }

@@ -25,8 +25,8 @@ public class TaskService {
         siguienteId ++;
         Task tarea = new Task(t,fecha,p,siguienteId);
         Estado estado = Estado.PENDIENTE;
-        tarea.ActualizarEstado(estado);
-        tarea.ActualizarDescripcion("sin descripción");
+        tarea.actualizarEstado(estado);
+        tarea.actualizarDescripcion("sin descripción");
         this.repositorio.AgregarTarea(tarea);
         return  tarea;
     
@@ -40,7 +40,7 @@ public class TaskService {
 
     private void validarTituloUnico(String t) {
         for (int i= 0; i < this.repositorio.Longitud(); i++){
-            if (this.repositorio.DarTarea(i).DarTitulo().equals (t)){
+            if (this.repositorio.DarTarea(i).darTitulo().equals (t)){
                 throw new TituloDuplicadoException("Ya existe una tarea con el titulo ingresado. Por favor, ingrese un titulo distinto");
             }
         }
@@ -53,5 +53,12 @@ public class TaskService {
        }
     }
 
-    
+    public Task darTarea (Long id){
+        
+        return this.repositorio.DarTareaPorId(id);
+
+        
+    }
+
+
 }
