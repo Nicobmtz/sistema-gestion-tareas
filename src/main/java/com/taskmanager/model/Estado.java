@@ -3,5 +3,6 @@ package com.taskmanager.model;
 public enum Estado {
     PENDIENTE,
     EN_PROCESO,
-    COMPLETADA
+    COMPLETA,
+    VENCIDA
 }

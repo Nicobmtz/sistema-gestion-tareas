@@ -3,6 +3,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
@@ -34,6 +35,7 @@ public static void main(String[] args) {
         System.out.println("1. Crear tarea");
         System.out.println("2. Buscar tarea");
         System.out.println("3. Mostrar todas las tareas");
+        System.out.println("4. Buscar tareas por estado");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
 
@@ -68,6 +70,14 @@ public static void main(String[] args) {
                 for (Task t : tareas) {
                     imprimirTarea(t);
                     
+                }
+                break;
+            
+            case 4:
+                Estado e = obtenerEstado(scanner);
+                List <Task> tareasEstado = darTareasConEstado(e);
+                for (Task t : tareasEstado) {
+                    imprimirTarea(t);
                 }
                 break;
 
@@ -171,6 +181,26 @@ public static void main(String[] args) {
     public static List<Task> darTodasLasTareas(){
         return servidor.darTodasLasTareas();
     }
+
+    public static Estado obtenerEstado(Scanner scan){
+        Estado e = null;
+        boolean estadoValida= false;
+        while (!estadoValida){
+            try{
+                System.out.print("Ingrese el estado de la tarea que busca (PENDIENTE, COMPLETA, EN PROCESO, VENCIDA): ");
+                String estado = scan.nextLine();
+                e = Estado.valueOf(estado.trim().toUpperCase());
+                estadoValida = true;
+            }catch (IllegalArgumentException exc) {
+                System.out.println("Estado de tarea inválido. Ingrese estado: COMPLETA, EN PROCESO, PENDIENTE, VENCIDA");
+            }
+        }
+         return e; 
+    }
+
+    public static List<Task> darTareasConEstado(Estado e){
+        return servidor.darTareasPorEstado(e);
+    }   
 
     }
 

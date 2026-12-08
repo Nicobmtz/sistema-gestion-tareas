@@ -66,5 +66,13 @@ public class TaskService {
         return tareas;
     }
 
-
+    public ArrayList <Task> darTareasPorEstado (Estado e){
+        ArrayList <Task> tareasEstado = new ArrayList<>();
+        for (Task t : this.repositorio.darRepositorio()){
+            if(t.darEstado().equals(e)){
+                tareasEstado.add(t);
+            }
+        }
+        return tareasEstado;
+    }
 }
