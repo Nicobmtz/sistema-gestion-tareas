@@ -21,65 +21,65 @@ public class Task {
 
     }
 
-    public void ActualizarDescripcion (String d){
+    public void actualizarDescripcion (String d){
         this.descripcion = d;
 
     }
 
-    public void ActualizarTitulo (String t){
+    public void actualizarTitulo (String t){
         this.titulo = t;
     
     }
 
-    public void ActualizarId (long id){
+    public void actualizarId (long id){
         this.id = id;
 
     }
 
-    public void ActualizarPrioridad (Prioridad p){
+    public void actualizarPrioridad (Prioridad p){
         this.prioridad = p;
 
     }
 
-    public void ActualizarEstado (Estado e){
+    public void actualizarEstado (Estado e){
         this.estado = e;
 
     }
 
-    public void ActualizarFechaLimite (LocalDate f){
+    public void actualizarFechaLimite (LocalDate f){
         this.fechaLimite = f;
     }
 
-    public Long DarId (){
+    public Long darId (){
         return this.id;
 
     }
 
-    public String DarTitulo(){
+    public String darTitulo(){
         return this.titulo;
 
     }
 
-    public String DarDescripcion (){
+    public String darDescripcion (){
         return this.descripcion;
 
     }
 
-    public Prioridad DarPrioridad (){
+    public Prioridad darPrioridad (){
         return this.prioridad;
 
     }
 
-    public Estado DarEstado (){
+    public Estado darEstado (){
         return this.estado;
 
     }
 
-    public LocalDate DarFechaLimite (){
+    public LocalDate darFechaLimite (){
         return this.fechaLimite;
 
     }
-    public Prioridad DarPrioridadEfectiva () {
+    public Prioridad darPrioridadEfectiva () {
         return this.prioridadEfectiva;
 
     }
