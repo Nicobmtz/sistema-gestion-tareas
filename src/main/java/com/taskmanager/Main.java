@@ -3,15 +3,11 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
-import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
-import com.taskmanager.exceptions.FechaInvalidaException;
-import com.taskmanager.exceptions.IdInvalidoException;
-import com.taskmanager.exceptions.TituloDuplicadoException;
-import com.taskmanager.exceptions.TituloInvalidoException;
+import com.taskmanager.exceptions.*;
 import com.taskmanager.model.*;
 import com.taskmanager.repository.TaskRepository;
 import com.taskmanager.service.TaskService;
@@ -36,6 +32,7 @@ public static void main(String[] args) {
         System.out.println("2. Buscar tarea");
         System.out.println("3. Mostrar todas las tareas");
         System.out.println("4. Buscar tareas por estado");
+        System.out.println("5. Buscar tareas por palabra clave");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
 
@@ -78,6 +75,26 @@ public static void main(String[] args) {
                 List <Task> tareasEstado = darTareasConEstado(e);
                 for (Task t : tareasEstado) {
                     imprimirTarea(t);
+                }
+                break;
+        
+            case 5:
+                System.out.print("Ingrese una palabra clave: ");
+                String palabraClave = scanner.nextLine();
+
+                try {
+                    List<Task> resultados = servidor.buscarPorPalabraClave(palabraClave);
+
+                    if (resultados.isEmpty()) {
+                        System.out.println("No se encontraron tareas coincidentes.");
+                    } else {
+                        for (Task t : resultados) {
+                            imprimirTarea(t);
+                        }
+                    }
+
+                } catch (PalabaClaveInvalidaException exc) {
+                    System.out.println(exc.getMessage());
                 }
                 break;
 
